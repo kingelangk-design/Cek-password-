@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Password - Leo13 Sebujit</title>
+<style>
+body{font-family:sans-serif;background:#111;color:white;text-align:center;padding:20px}
+input{padding:12px;width:90%;border-radius:10px;border:none;font-size:16px}
+button{padding:12px 20px;background:orange;color:black;border:none;border-radius:10px;font-weight:bold;margin-top:10px}
+.box{background:#222;padding:15px;border-radius:15px;margin-top:15px;text-align:left}
+</style>
+</head>
+<body>
+<h1>CEK PASSWORD</h1>
+<p>Karya Leo13 - Anak Sebujit</p>
+<input type="password" id="pw" placeholder="Ketik password lu disini...">
+<br>
+<button onclick="cek()">CEK SEKARANG</button>
+<div class="box" id="hasil">Hasilnya muncul disini, bro...</div>
+<script>
+function cek(){
+let p=document.getElementById("pw").value;
+let nilai=0; let kurang=[];
+if(p.length>=8) nilai++; else kurang.push("Terlalu pendek! Minimal 8 huruf!");
+if(/[A-Z]/.test(p)) nilai++; else kurang.push("Gak ada huruf BESAR!");
+if(/[a-z]/.test(p)) nilai++; else kurang.push("Gak ada huruf kecil!");
+if(/[0-9]/.test(p)) nilai++; else kurang.push("Gak ada ANGKA!");
+if(/[!@#$%^&*]/.test(p)) nilai++; else kurang.push("Gak ada SIMBOL! Contoh: ! @ #");
+let teks="";
+if(nilai==5) teks="WAH! KUAT BANGET! Raja!";
+else if(nilai>=3) teks="LUMAYAN! Tapi masih bisa lebih kuat!";
+else teks="WADUH! LEMAH BANGET! Gampang ditebak!";
+document.getElementById("hasil").innerHTML="<b>"+teks+"</b><br><br>Yang kurang:<br>- "+kurang.join("<br>- ");
+}
+</script>
+<p style="font-size:12px;opacity:0.6">Password lu aman, gak dikirim kemana-mana.</p>
+</body>
+  </html>
